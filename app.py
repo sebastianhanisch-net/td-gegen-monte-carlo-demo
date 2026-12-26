@@ -55,6 +55,21 @@ Weiter unten: **Ein Lauf**, **Die Kurven**, **Wer ist vorn?** (die Karte), **War
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/td-gegen-monte-carlo-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Ein Roboter geht in einem Gang aus Fächern nach links oder rechts. An einem Ende wartet ein Verlust, am anderen ein Gewinn. Er soll für jedes Fach lernen, wie die Fahrt von dort aus im Schnitt ausgeht.
+
+Es gibt zwei Wege. Beim ersten wartet er, bis die Fahrt zu Ende ist, und passt dann alle besuchten Fächer an den wirklichen Ausgang an (Monte Carlo). Beim zweiten lernt er nach jedem Schritt aus der Schätzung des nächsten Fachs (TD).
+
+Welcher Weg schneller zu guten Werten führt, hängt vom Wind und vom Startwert ab: In der Hauptkarte der Demo (Startwert 0) liegt bei ausgeglichenem Wind TD vorn, bei schiefem Wind und falschem Start liegt zuerst Monte Carlo vorn. Die Zahlen stehen in den Bildern und im Fachteil dieser Demo.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/td-gegen-monte-carlo-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert TD gegen Monte Carlo", expanded=True):
     st.markdown(
         """
@@ -313,6 +328,25 @@ with st.expander("🔎 Fachteil: Messungen"):
 # --- Mathematik ----------------------------------------------------------------------------------------------------------------------------
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/td-gegen-monte-carlo-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben: ein Gang mit $N = 19$ Fächern $s = 1, \dots, N$ (Start $s_0 = 10$), Endzustände links ($s = 0$, Belohnung $-1$) und rechts ($s = N + 1$, Belohnung $+1$), $\gamma = 1$. Gesucht: der Wert $V^*(s)$ jedes Fachs, also der erwartete Ausgang von dort aus. Der Wind $p$ ist die Wahrscheinlichkeit, einen Schritt nach rechts zu gehen.
+
+| Symbol | Bedeutung |
+|---|---|
+| $V(s)$ | geschätzter Wert des Fachs $s$ |
+| $V^*(s)$ | wahrer Wert (Erwartung des Ausgangs ab $s$) |
+| $V_0$ | Anfangswert, für alle Fächer gleich |
+| $\alpha$ | Lernschritt (konstant) |
+| $G_t$ | tatsächlicher Ausgang der Fahrt (hier $\pm 1$, für alle $t$ derselbe) |
+| $q$ | $(1 - p) / p$ |
+| RMS | $\sqrt{\tfrac{1}{N} \sum_s (V(s) - V^*(s))^2}$ |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/td-gegen-monte-carlo-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Lesehilfe.** Gegeben: ein Gang mit $N = 19$ Fächern $s = 1, \dots, N$ (Start $s_0 = 10$), Endzustände links ($s = 0$, Belohnung $-1$) und rechts ($s = N + 1$, Belohnung $+1$), $\gamma = 1$.
