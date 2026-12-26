@@ -302,7 +302,7 @@ with st.expander("🔎 Fachteil: Messungen"):
         raz.append({"Belohnung": r["belohnung"], "Start": "V₀ = 0" if r["start"] == "null" else "V₀ = Besuchsmittel von V*",
                     **{f"{x['horizont']} Ep.": f"{x['MC']} / {x['TD(0)']} / {x['offen']}" for x in r["zaehlung"]}})
     st.table(raz)
-    st.caption("Auf dem Raster ist V₀ = 0 nicht das Mittel von V*; „ziel“: +10 im Ziel, γ = 0,99; „schritt“: -1 je Schritt, γ = 1.")
+    st.caption("Auf dem Raster ist V₀ = 0 nicht das Mittel von V*; „ziel“: +10 im Ziel, sonst 0, γ = 0,99; „schritt“: -1 je Schritt und +10 im Ziel, γ = 1.")
     st.markdown("**Variante Besuchsgewicht** (Fehler mit der Besuchsverteilung statt gleichem Gewicht; N = 19, Start 0; Urteil je Horizont, in Klammern das Urteil mit gleichem Gewicht):")
     bz = []
     for z in t["besuch"]:
@@ -341,8 +341,8 @@ $V(S_t) \leftarrow V(S_t) + \alpha \, [G_t - V(S_t)]$ mit $G_t = \pm 1$.
 
 **Begriffe.** *Horizontfehler*: RMS nach genau $E$ Episoden. *Fenstermittel*: Mittel des RMS über die ersten $E$ Episoden (Sutton und Barto, Abbildung 7.2); ein anderes Maß. *Boden*: beide Fehler höchstens 0,05 und der Standardfehler der Differenz unter $10^{-4}$.
 
-**Literatur.** R. S. Sutton, A. G. Barto: *Reinforcement Learning: An Introduction*, 2. Auflage, MIT Press 2018, Kapitel 7.1 (Aufbau des Gangs mit 19 Zuständen, Messgröße und Wiederholungen; am Original gelesen)
-und Kapitel 6, die ersten beiden Abschnitte (konstanter Lernschritt bei Monte Carlo und TD, „meist schneller“; hier nur als Paraphrase aus einer Textfassung übernommen, nicht am Original geprüft).
+**Literatur.** R. S. Sutton, A. G. Barto: *Reinforcement Learning: An Introduction*, 2. Auflage, MIT Press 2018, Abschnitt 7.1 (Aufbau des Gangs mit 19 Zuständen, Messgröße und Wiederholungen)
+und Abschnitte 6.1 und 6.2 (TD-Vorhersage mit konstantem Lernschritt; in der Praxis auf stochastischen Aufgaben meist schneller als Monte Carlo mit konstantem α, mathematisch nicht bewiesen).
         """
     )
 

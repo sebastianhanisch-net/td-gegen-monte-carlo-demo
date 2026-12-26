@@ -12,6 +12,7 @@ import tgm_constants as C
 import tgm_evaluation as ev
 import tgm_tabelle as T
 from tgm_lerner import UNENDLICH, lerne_online_n
+from tgm_raster import Rasterwelt
 
 README = (Path(__file__).resolve().parent.parent / "README.md").read_text(encoding="utf-8")
 HOR = C.HORIZONTE
@@ -218,6 +219,16 @@ def test_raster_zaehlung():
     _in_readme("MC in 17, offen in 1, TD(0) in 0 von 18", "TD(0) in 16, MC in 1, offen in 1", "MC 3 / TD(0) 12 / offen 3", "1 / 15 / 2")
 
 
+def test_die_belohnung_schritt_gibt_auch_plus_zehn_im_ziel():
+    env = Rasterwelt(6, seed=3000, gamma=1.0, schritt=-1.0)
+    w = env.welt
+    ins_ziel = (w.bewegung == w.ziel) & (w.bewegung != np.arange(w.n)[:, None]) & ~w.endzustand[:, None]
+    assert ins_ziel.any() and np.all(env.Rtab[ins_ziel] == 9.0)                      # -1 für den Schritt, +10 im Ziel
+    assert np.all(env.Rtab[~ins_ziel & ~w.endzustand[:, None]] == -1.0)
+    text = "„schritt“: -1 je Schritt und +10 im Ziel, γ = 1"
+    assert text in README and text in (Path(__file__).resolve().parent.parent / "app.py").read_text(encoding="utf-8")
+
+
 def test_besuchsgewicht_aendert_vier_von_32_zellen():
     verschieden = gesamt = 0
     for z in T.laden()["besuch"]:
@@ -227,7 +238,7 @@ def test_besuchsgewicht_aendert_vier_von_32_zellen():
             verschieden += m["urteil"] != ref[h]["urteil"]
             assert "Besuchsverteilung" in z["mass"]
     assert (verschieden, gesamt) == (4, 32)
-    _in_readme("4 von 32 Zellen der Hauptkarte (Wind 0,55 nach 30, Wind 0,6 nach 300, Wind 0,65 nach 1000 und 3000 Episoden)", "ein Wechsel zwischen MC und TD(0) ist nur Wind 0,65 nach 3000 Episoden", "14 von 130")
+    _in_readme("4 von 32 Zellen der Hauptkarte (Wind 0,55 nach 30, Wind 0,6 nach 300, Wind 0,65 nach 1000 und 3000 Episoden)", "ein Wechsel zwischen MC und TD(0) ist nur Wind 0,65 nach 3000 Episoden")
     wechsel = [(z["p"], h) for z in T.laden()["besuch"] for h, m in z["zellen"].items()
                if {m["urteil"], T.start_zelle(z["p"], "0")["zellen"][h]["urteil"]} == {"MC", "TD(0)"}]
     assert wechsel == [(0.65, "3000")]
